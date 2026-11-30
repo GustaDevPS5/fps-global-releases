@@ -1,0 +1,36 @@
+name: Refresh official patch index
+on:
+  push:
+    branches: [main]
+    paths: ['patchs/cheats/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: official-patch-index
+  cancel-in-progress: false
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate index
+        run: |
+          python3 - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          entries=[]
+          for path in sorted(Path('patchs/cheats').rglob('*')):
+              if not path.is_file() or path.suffix.lower() not in ('.json','.mc4','.xml'):
+                  continue
+              data=path.read_bytes()
+              sha=hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
+              entries.append(dict(path=path.as_posix(),type='blob',sha=sha,size=len(data)))
+          Path('patchs/index.json').write_text(json.dumps(dict(tree=entries,truncated=False),indent=2)+'\n')
+          PY
+          if git diff --quiet -- patchs/index.json; then exit 0; fi
+          git config user.name github-actions[bot]
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add patchs/index.json
+          git commit -m 'Refresh official patch index'
+          git push
