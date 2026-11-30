@@ -1,8 +1,10 @@
-name: Refresh official patch index
+name: Refresh patch indexes
 on:
   push:
     branches: [main]
-    paths: ['patchs/cheats/**']
+    paths: ['patchs/cheats/**', 'patchs/indexes/sources.json', '.github/workflows/patch-index.yml']
+  schedule:
+    - cron: '17 */6 * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -28,9 +30,44 @@ jobs:
               entries.append(dict(path=path.as_posix(),type='blob',sha=sha,size=len(data)))
           Path('patchs/index.json').write_text(json.dumps(dict(tree=entries,truncated=False),indent=2)+'\n')
           PY
-          if git diff --quiet -- patchs/index.json; then exit 0; fi
+      - name: Refresh community source metadata
+        if: github.event_name != 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, re, subprocess
+          from pathlib import Path
+          root=Path('patchs/indexes')
+          for ident,owner,repo,branch,dirs,types in json.loads((root/'sources.json').read_text()):
+              try:
+                  raw=subprocess.check_output(['gh','api',f'repos/{owner}/{repo}/git/trees/{branch}?recursive=1'],timeout=60)
+                  obj=json.loads(raw)
+                  if obj.get('truncated') or not isinstance(obj.get('tree'),list):
+                      raise ValueError('incomplete index')
+                  entries=[]
+                  for x in obj['tree']:
+                      p=x.get('path','')
+                      name=p.rsplit('/',1)[-1]
+                      ext=name.rsplit('.',1)[-1].lower()
+                      if x.get('type')!='blob' or not 4<=x.get('size',0)<=64000 or ext not in types or not any(p.startswith(d) for d in dirs):
+                          continue
+                      if ext=='xml':
+                          if re.match(r'^(CUSA|SCUS|SLUS|SLPS)[0-9]',name,re.I):
+                              continue
+                      elif not re.fullmatch(r'PPSA[0-9]{5}_\d{2}\.\d{3}\.\d{3}[A-Za-z0-9._-]*\.(json|mc4)',name,re.I):
+                          continue
+                      entries.append({k:x[k] for k in ('path','type','sha','size')})
+                  (root/(ident+'.json')).write_text(json.dumps(dict(tree=entries,truncated=False),separators=(',',':'))+'\n')
+              except Exception as e:
+                  print(f'::warning::{ident}: preserving previous index: {e}')
+          PY
+      - name: Publish changed indexes
+        run: |
+          git add patchs/index.json patchs/indexes/*.json
+          if git diff --cached --quiet; then exit 0; fi
           git config user.name github-actions[bot]
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add patchs/index.json
-          git commit -m 'Refresh official patch index'
+          git commit -m 'Refresh patch indexes'
+          git pull --rebase origin main
           git push
