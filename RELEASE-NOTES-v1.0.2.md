@@ -17,50 +17,22 @@ Payload ELF para gerenciar patches de FPS compatíveis com jogos e versões espe
 - Capas de 180 × 180, layout responsivo em duas colunas quando há espaço, temas escuro/claro, idiomas e filtros de jogos instalados.
 - Autoload por jogo, preferências ON/OFF persistentes, ativação/desativação com verificação de memória e créditos dos autores.
 
-## Patches incluídos no ELF
-
-O banco final embutido contém **180 grupos de patches**, dos quais **177 estão marcados como suportados pelo conversor** (inclui títulos PS4 e PS5; não representa 180 jogos PS5). Além disso, dois arquivos MC4 são provisionados na primeira execução se ausentes, sem sobrescrever arquivos já existentes.
+## Patches exclusivos — by gusta
 
 | Jogo | Title ID | Versão | Patch |
 |---|---|---|---|
-| 007 First Light | PPSA11386 | 01.018.000 | 60 FPS MC4 — by gusta |
-| GTA VI | PPSA38500 | 01.002.002 | SuperPatch MC4 integrado |
-| Demon's Souls | PPSA01339/01340/01341/01342 | 01.007.000 | Cinematic Mode 60 FPS Unlock |
-| The Medium | PPSA03717 | 01.003.000 | 60 FPS — maj0r |
-| Green Hell | PPSA21629 | 01.004.000 | 60 FPS + 1080p — adnmix |
-| Fatal Frame II: Crimson Butterfly REMAKE | PPSA32802 | 01.002.002 | 60 FPS experimental — NikoruDev / Nisa |
-| Fatal Frame II: Crimson Butterfly REMAKE | PPSA32802 | 01.003.004 | 60 FPS experimental — NikoruDev |
-| Neptunia ReVerse | PPSA02721 | 01.000.000 | Uncap framerate (60 FPS) |
-| Marvel's Wolverine | PPSA03671 | 01.001.005 | 60 FPS (60 Hz) — zer0day |
-| Assassin's Creed Black Flag Resynced | PPSA28183 | 01.006.038 | Fidelity 60 FPS Target — zer0day |
-| GTA VI | PPSA38500 | 01.002.001 | 60 FPS — comunidade RDX |
+| 007 First Light | PPSA11386 | 01.018.000 | 60 FPS (MC4) |
+| GTA VI | PPSA38500 | 01.002.002 | SuperPatch (MC4) |
 
-Nomes, versões e identificadores acima foram extraídos do binário compilado. O grupo de Metal Gear Solid Snake Eater (PPSA15304, 01.002.004) está no banco, mas marcado como **não suportado**, portanto não consta da tabela de patches utilizáveis. Os dois MC4 integrados são adicionais ao banco. A indicação de suporte é técnica, não confirmação de estabilidade ou desempenho no console.
+Os dois patches acima estão integrados ao ELF e são instalados automaticamente caso os arquivos ainda não existam.
 
-## Patches disponíveis online
+O repositório oficial também disponibiliza a variante experimental de GTA VI **1080p Desempenho V2**, para download pelo atualizador.
 
-O [repositório oficial](patchs/cheats/mc4/) contém, na preparação desta versão:
+## Integração com outros repositórios
 
-- PPSA11386_01.018.000.mc4
-- PPSA38500_01.002.002.mc4
-- PPSA38500_01.002.002_teste_1080p_desempenho_v2.mc4 (experimental; download separado).
+O FPS Global possui integração com 10 fontes de patches, incluindo o repositório oficial e nove fontes externas da comunidade. Suporta arquivos MC4, JSON e XML compatíveis e permite atualizar o catálogo diretamente pelo aplicativo, sem reinstalar o ELF. Os patches oficiais têm prioridade quando há nomes idênticos.
 
-O MC4 de GTA VI embutido e o arquivo publicado online com o mesmo nome têm conteúdos diferentes; atualizar repositórios pode substituir o arquivo local pelo oficial online. O catálogo online pode mudar sem nova versão do aplicativo.
-
-## Repositórios integrados (10)
-
-1. [FPS Global — oficial](patchs/)
-2. [Illusion / PS-Game-Patch](https://github.com/illusionyy/PS-Game-Patch)
-3. [CheatRunner Patches](https://github.com/notmaj0r/CheatRunner_Patches)
-4. [adnmix](https://github.com/adnmix/playstation-game-patches)
-5. [Nikoru14](https://github.com/Nikoru14/Fatal-Frame-2-Remake-60FPS-Patch-PS5)
-6. [RDX-Sci01](https://github.com/RDX-Sci01/HEN-PPSA-Cheats)
-7. [TeeKay87](https://github.com/TeeKay87/HEN-Cheats-Collection)
-8. [etaHEN](https://github.com/etaHEN/PS5_Cheats)
-9. [CN Cheats Collection](https://github.com/a83848400/CN-Cheats-Collection)
-10. [GoldHEN](https://github.com/GoldHEN/GoldHEN_Cheat_Repository)
-
-Formatos aceitos: MC4, JSON e XML compatíveis. Os arquivos ficam em /data/fps60/repos/cheats/{mc4,json,xml}. A atualização não ativa automaticamente patches recém-baixados.
+[Repositório oficial de patches](patchs/)
 
 ## Instalação
 
