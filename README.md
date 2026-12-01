@@ -24,6 +24,8 @@ Arquivo da nova versão: `FPS-Global-v1.0.2-PS5-13.60.elf`.
 
 ## Patches oficiais
 
+**Patches by gusta:** 007 First Light (60 FPS, PPSA11386, 01.018.000) e GTA VI (SuperPatch, PPSA38500, 01.002.002), integrados ao ELF. A variante experimental GTA VI 1080p Desempenho V2 está disponível online. O aplicativo também integra nove fontes externas da comunidade.
+
 [Consultar patches oficiais](patchs/) — atualização pelo próprio aplicativo. Os arquivos baixados e manuais ficam na mesma estrutura:
 
 ```text
