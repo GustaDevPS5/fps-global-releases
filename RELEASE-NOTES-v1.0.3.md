@@ -3,12 +3,12 @@
 Nova versão com os patches oficiais de GTA VI integrados diretamente ao aplicativo, com suporte ao PS5 Base e PS5 Pro.
 
 ## GTA VI — Modo Qualidade
-- Resolução interna nominal de **1260p**.
+- Resolução interna nominal de **1260p**, com upscale para **4K**.
 - Alvo de **60 FPS**.
 - Melhorias gráficas com foco na qualidade visual.
 
 ## GTA VI — Modo Desempenho
-- Resolução interna nominal de **1080p**.
+- Resolução interna nominal de **1080p**, com upscale para **4K**.
 - Alvo de **60 FPS**.
 - Otimizações com foco na fluidez.
 
@@ -16,6 +16,7 @@ Nova versão com os patches oficiais de GTA VI integrados diretamente ao aplicat
 - Compatibilidade com PS5 Base e PS5 Pro no mesmo patch.
 - Câmera em primeira pessoa experimental: **R3 + direcional esquerdo**.
 - Motion Blur desativado.
+- Upscale com destino nominal de **4K** nos quatro MC4, tanto no PS5 Base quanto no PS5 Pro.
 - PSSR preservado no PS5 Pro.
 - Ajustes gráficos e de desempenho específicos para cada console.
 
