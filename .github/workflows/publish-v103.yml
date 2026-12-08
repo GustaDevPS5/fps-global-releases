@@ -1,0 +1,28 @@
+name: Publish verified FPS Global v1.0.3
+on:
+  push:
+    branches: [distribution/v1.0.3]
+    paths: [.github/workflows/publish-v103.yml]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify and publish only the approved compiled ELF
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          cat distribution/v1.0.3/part-* | base64 -d | gzip -d > dist/FPS-Global-v1.0.3-PS5-13.60.elf
+          cd dist
+          echo 'b1bda8dbae78e9ddc9f59b0206ddddec62d39bf4c581e072425abea821101670  FPS-Global-v1.0.3-PS5-13.60.elf' > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          test "$(stat -c '%s' FPS-Global-v1.0.3-PS5-13.60.elf)" = 1635048
+          cd ..
+          gh release create v1.0.3 dist/FPS-Global-v1.0.3-PS5-13.60.elf dist/SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target 31589a95dcb55c8886dd6e92b618fa1e51bbc7e3 --title "FPS Global v1.0.3 — PS5 13.60" --notes-file RELEASE-NOTES-v1.0.3.md --latest
+          gh release view v1.0.3 --repo "$GITHUB_REPOSITORY" --json url,assets
