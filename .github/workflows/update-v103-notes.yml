@@ -17,5 +17,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh release edit v1.0.3 --repo "$GITHUB_REPOSITORY" --notes-file RELEASE-NOTES-v1.0.3.md
+          gh release edit v1.0.3 --repo "$GITHUB_REPOSITORY" --title "FPS Global v1.0.3 — PS5 FW 11.40+" --notes-file RELEASE-NOTES-v1.0.3.md
           gh release view v1.0.3 --repo "$GITHUB_REPOSITORY" --json url,body,assets
