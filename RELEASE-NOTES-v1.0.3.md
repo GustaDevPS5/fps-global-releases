@@ -36,6 +36,6 @@ Nova versão com os patches oficiais de GTA VI integrados diretamente ao aplicat
 ## Instalação
 Feche o jogo e o payload anterior. Envie o ELF pelo loader compatível com o PS5 desbloqueado. Selecione o modo correspondente à versão instalada do jogo.
 
-Patches e integração: **by gusta**. Créditos: **ZiZc3**, **OverkillLabs3** e **holidayjesus/ViceTuner**.
+Patches e integração: **by gusta**.
 
 Software experimental. Os 60 FPS são um alvo, não uma garantia. Resultados dependem do console e das condições de jogo. Não utilizar em partidas online.
