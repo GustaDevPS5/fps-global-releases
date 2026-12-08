@@ -2,7 +2,7 @@ name: Update v1.0.3 public release notes
 on:
   push:
     branches: [distribution/v1.0.3]
-    paths: [.github/workflows/update-v103-notes.yml]
+    paths: [.github/workflows/update-v103-notes.yml, RELEASE-NOTES-v1.0.3.md]
 permissions:
   contents: write
 jobs:
