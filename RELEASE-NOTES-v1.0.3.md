@@ -1,10 +1,10 @@
-# FPS Global v1.0.3 — PS5 FW 10.60+
+# FPS Global v1.0.3 — PS5 FW 9.60+
 
 Nova versão com os patches oficiais de GTA VI integrados diretamente ao aplicativo, com suporte ao **PS5 Fat, PS5 Slim e PS5 Pro**.
 
 ## Compatibilidade de firmware
 
-Suporte a partir do **FW 10.60**, com testes da comunidade nas versões **10.60, 11.40, 11.60, 12.40, 13.20, 13.40 e 13.60**. A compatibilidade com outros firmwares intermediários ou superiores ainda depende de validação e de um ambiente de desbloqueio compatível.
+Suporte a partir do **FW 9.60**, com testes da comunidade nas versões **9.60, 10.60, 11.40, 11.60, 12.40, 13.20, 13.40 e 13.60**. A compatibilidade com outros firmwares intermediários ou superiores ainda depende de validação e de um ambiente de desbloqueio compatível.
 
 ## GTA VI — Modo Qualidade
 - Resolução interna nominal de **1260p**, com upscale para **4K**.
