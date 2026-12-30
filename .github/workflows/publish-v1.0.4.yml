@@ -1,0 +1,25 @@
+name: Publish FPS Global v1.0.4
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-v1.0.4.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify ELF, publish and verify public download
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          file=FPS-Global-v1.0.4.elf
+          hash=90b7b1ef64503a5edfed0b6208b8c40daeafa82766c1e2a0bdb6616b6a37a002
+          gh api "repos/$GH_REPO/git/blobs/dff030d2b82fa0dcac85242954d64a24f65b7218" --jq .content | base64 -d > "$file"
+          echo "$hash  $file" | sha256sum -c -
+          gh release create v1.0.4 "$file" --target "$GITHUB_SHA" --title 'FPS Global v1.0.4 — PS5 FW 14.xx' --notes "SHA-256 ($file): $hash"
+          gh release view v1.0.4 --json isDraft,tagName,name,url,assets
+          curl -fsSL --retry 4 --retry-all-errors "https://github.com/$GH_REPO/releases/download/v1.0.4/$file" -o downloaded.elf
+          echo "$hash  downloaded.elf" | sha256sum -c -
