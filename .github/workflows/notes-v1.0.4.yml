@@ -44,7 +44,9 @@ jobs:
             3. Na 14.00 ou superior, abra `http://IP-DO-PS5:8060/diag`, entre em um jogo offline e toque em **Testar leitura**.
             4. Escolha o modo correspondente à versão instalada do jogo.
 
-            Patches e integração: **by gusta**. Suporte ao firmware 14.xx: **Mutteki**.
+            ## Créditos
+            - **by gusta** — patches e integração.
+            - **Mutteki** — desenvolvedor colaborador responsável pelo suporte ao firmware 14.xx.
 
             Software experimental. Os 60 FPS são um alvo, não uma garantia. Não utilizar em partidas online.
         run: |
