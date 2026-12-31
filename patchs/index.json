@@ -43,6 +43,18 @@
       "size": 8044
     },
     {
+      "path": "patchs/cheats/mc4/PPSA38500_01.003.001_modo_desempenho.mc4",
+      "type": "blob",
+      "sha": "f13d6126e872a0f62c3dc48d6fdf7f2e090c228a",
+      "size": 8064
+    },
+    {
+      "path": "patchs/cheats/mc4/PPSA38500_01.003.001_modo_qualidade.mc4",
+      "type": "blob",
+      "sha": "b9c74f12c0b0e05af94e4dca653b2209d43bd980",
+      "size": 8044
+    },
+    {
       "path": "patchs/cheats/mc4/PPSA38500_01.003.002_modo_desempenho.mc4",
       "type": "blob",
       "sha": "591fa79a5724d0bd690b2a0d6a4764da8683a476",
